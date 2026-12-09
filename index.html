@@ -56,8 +56,8 @@
 </section>
 <section class="page" id="page-settings">
 <div class="head"><div><div class="eyebrow">KONFIGURASI APLIKASI</div><h2>Pengaturan</h2><span class="muted">Koneksi database khusus Wealthtrade.</span></div></div>
-<div class="panel" style="max-width:760px"><h3>Koneksi Supabase</h3><div class="notice">Masukkan Project URL dan Publishable Key (atau anon public key) dari project Supabase Wealthtrade. Jangan gunakan service_role key.</div>
-<form id="configForm"><div class="field"><label>Supabase Project URL</label><input id="sbUrl" type="url" placeholder="https://project-id.supabase.co" required></div><div class="field"><label>Supabase Publishable / anon key</label><input id="sbKey" type="password" placeholder="sb_publishable_... atau anon key" required></div><div class="actions"><button type="button" class="soft" id="test">Tes koneksi</button><button class="primary">Simpan koneksi</button></div></form><p class="hint">Koneksi disimpan di browser ini. Pada perangkat lain, masukkan URL dan key yang sama.</p><p class="hint">Status database: <span id="dbStatus">Belum dikonfigurasi</span></p></div>
+<div class="panel" style="max-width:760px"><h3>Koneksi Supabase</h3><div class="notice">Website sudah terhubung otomatis ke database Wealthtrade. Pengunjung publik tidak perlu mengisi konfigurasi. Pengaturan ini hanya untuk mengganti koneksi secara manual jika diperlukan.</div>
+<form id="configForm"><div class="field"><label>Supabase Project URL</label><input id="sbUrl" type="url" placeholder="https://project-id.supabase.co" required></div><div class="field"><label>Supabase Publishable / anon key</label><input id="sbKey" type="password" placeholder="sb_publishable_... atau anon key" required></div><div class="actions"><button type="button" class="soft" id="test">Tes koneksi</button><button class="primary">Simpan koneksi</button></div></form><p class="hint">Koneksi publik sudah tersedia sebagai konfigurasi bawaan aplikasi. Perubahan manual di sini hanya tersimpan pada browser ini.</p><p class="hint">Status database: <span id="dbStatus">Belum dikonfigurasi</span></p></div>
 </section>
 </div></main></div>
 
@@ -70,8 +70,8 @@ const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('id-ID',{
 let db=null,session=null,isEditor=false,rows=[],charts={},poller=null;
 // Masukkan Project URL dan Publishable/anon key project Wealthtrade di bawah ini
 // agar semua pengunjung otomatis terhubung dari perangkat masing-masing.
-const DEFAULT_SUPABASE_URL='PASTE_WEALTHTRADE_PROJECT_URL_HERE';
-const DEFAULT_SUPABASE_ANON_KEY='PASTE_WEALTHTRADE_PUBLISHABLE_OR_ANON_KEY_HERE';
+const DEFAULT_SUPABASE_URL='https://nbgobirxuixhuwbojmad.supabase.co';
+const DEFAULT_SUPABASE_ANON_KEY='sb_publishable_V4S6CFyaZ6wbcb0bwnoZow_p6Eck-iQ';
 const config=()=>{try{const saved=JSON.parse(localStorage.getItem('wealthtrade_config')||'{}');return {url:saved.url||DEFAULT_SUPABASE_URL,key:saved.key||DEFAULT_SUPABASE_ANON_KEY}}catch{return {url:DEFAULT_SUPABASE_URL,key:DEFAULT_SUPABASE_ANON_KEY}}};
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',3600)}
 function setStatus(s){$('dbStatus').textContent=s}
